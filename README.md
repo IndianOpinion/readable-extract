@@ -183,7 +183,7 @@ The fetcher exists so you do not have to write a careless one. Before every requ
 
 `bin/readable-extract score` reports per-field accuracy, mean body F1 and the worst fixtures, and compares with `fixtures/baseline.json`. A drop larger than the tolerance, or a fixture that used to pass and now fails, exits 1. The baseline changes only through `baseline --write`.
 
-Today all 56 fixtures pass with mean body F1 1.0. The fixtures were written with the extractor, so this is a regression guard, not an accuracy claim about real sites.
+Today all 60 fixtures pass with mean body F1 1.0. The fixtures were written with the extractor, so this is a regression guard, not an accuracy claim about real sites.
 
 ## Security and copyright
 
