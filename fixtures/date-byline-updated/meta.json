@@ -1,0 +1,12 @@
+{
+    "url": "https://www.date-site.example/news/date-byline-updated",
+    "kind": "synthetic",
+    "label": "news portal, English",
+    "pattern": "published and updated dates in one byline line",
+    "date": "2026-12-04",
+    "script": "Latn",
+    "layout": "article",
+    "covers": [
+        "date:byline-updated"
+    ]
+}

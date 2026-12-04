@@ -759,9 +759,21 @@ final class Extractor
             return [$r['date'], $src, $warnings];
         }
 
+        $visible = [];
         foreach ($this->visibleDateTexts($work, $pub) as $raw) {
-            $r = $dates->visible($raw);
+            $visible[] = [$raw, false, 'visible date text'];
+        }
+        // Last resort: the byline line the authors come from. Numeric dates
+        // there must read one way only, since nothing else marks them as dates.
+        foreach ($this->bylineDateTexts($work, $pub) as $raw) {
+            $visible[] = [$raw, true, 'byline date text'];
+        }
+        foreach ($visible as [$raw, $strict, $label]) {
+            $r = $dates->visible($raw, $strict);
             if ($r === null) {
+                if ($strict && $dates->visible($raw) !== null) {
+                    $trace?->candidate($which . 'At', Source::Visible, $raw, false, $label . ': day and month order unclear');
+                }
                 continue;
             }
             if ($r['relative'] && $r['date'] === null) {
@@ -780,7 +792,7 @@ final class Extractor
             if ($r['assumed']) {
                 $warnings[] = Warning::AssumedTimezone;
             }
-            $trace?->candidate($which . 'At', Source::Visible, $raw, true, 'visible date text');
+            $trace?->candidate($which . 'At', Source::Visible, $raw, true, $label);
             return [$r['date'], Source::Visible, $warnings];
         }
         return [null, Source::None, $warnings];
@@ -840,6 +852,44 @@ final class Extractor
             }
             if (count($primary) >= 5) {
                 break;
+            }
+        }
+        return array_values(array_unique(array_merge($primary, $secondary)));
+    }
+
+    /**
+     * Date-bearing parts of the byline element ("By Staff | 3 December 2026").
+     * The byline is split on visual separators and before a "Published" or
+     * "Updated" label, so a published date and an updated date on one line
+     * are told apart. Published dates come first, then updated ones as a
+     * fallback; the modified date reads only the updated parts.
+     *
+     * @return list<string>
+     */
+    private function bylineDateTexts(\DOMDocument $work, bool $published): array
+    {
+        $el = $this->bylineElement($work);
+        if ($el === null) {
+            return [];
+        }
+        $label = '(?:last\s+)?(?:updated|modified|published|posted)|\x{0905}\x{092A}\x{0921}\x{0947}\x{091F}|\x{092A}\x{094D}\x{0930}\x{0915}\x{093E}\x{0936}\x{093F}\x{0924}';
+        $parts = preg_split('/\s*[|\x{2022}\x{00B7}]\s*|\s+(?=(?:' . $label . ')(?![\p{L}\p{M}]))/iu', Dom::text($el)) ?: [];
+        $primary = [];
+        $secondary = [];
+        foreach ($parts as $part) {
+            $part = trim($part);
+            if ($part === '' || preg_match('/\d/u', Text::asciiDigits($part)) !== 1) {
+                continue;
+            }
+            $isUpdate = preg_match('/^(?:last\s+)?(?:updated|modified)|^\x{0905}\x{092A}\x{0921}\x{0947}\x{091F}/iu', $part) === 1;
+            if ($published) {
+                if ($isUpdate) {
+                    $secondary[] = $part;
+                } else {
+                    $primary[] = $part;
+                }
+            } elseif ($isUpdate) {
+                $primary[] = $part;
             }
         }
         return array_values(array_unique(array_merge($primary, $secondary)));

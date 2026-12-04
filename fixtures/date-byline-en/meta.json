@@ -1,0 +1,12 @@
+{
+    "url": "https://www.date-site.example/news/date-byline-en",
+    "kind": "synthetic",
+    "label": "news portal, English",
+    "pattern": "date only in the byline line: \"By Asha Rao | 14 November 2026\"",
+    "date": "2026-12-04",
+    "script": "Latn",
+    "layout": "article",
+    "covers": [
+        "date:byline"
+    ]
+}

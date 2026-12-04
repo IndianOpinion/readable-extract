@@ -29,6 +29,7 @@ final class FixtureSuiteTest extends TestCase
         'img:furniture-url', 'img:chrome', 'img:og-spacer', 'img:none', 'img:first-body',
         'date:visible-dmy-ist', 'date:visible-mdy', 'date:visible-slash', 'date:visible-dash', 'date:hindi-month',
         'date:relative', 'date:implausible', 'date:none', 'date:time-element', 'date:meta',
+        'date:byline', 'date:byline-hindi', 'date:byline-updated', 'date:byline-ambiguous',
         'byline:agency', 'byline:editor', 'byline:hindi', 'url:amp', 'url:canonical-home',
         'lang:hi', 'lang:ta', 'lang:bn', 'lang:mr', 'lang:ml', 'lang:te', 'lang:kn', 'lang:gu', 'lang:pa', 'lang:ur',
         'charset:windows-1252', 'charset:mismatch', 'size:over-1mb',
