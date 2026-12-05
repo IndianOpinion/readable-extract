@@ -14,11 +14,22 @@ Measured in production before this library existed: one importer feed stored an 
 
 ## Install
 
-With Composer:
+With Composer. The package is not on Packagist yet (the listing is pending), so tell Composer where it lives first, then require it:
 
 ```sh
+composer config repositories.readable-extract '{"type": "vcs", "url": "https://github.com/IndianOpinion/readable-extract", "no-api": true}'
 composer require indianopinion/readable-extract
 ```
+
+The first command adds this to your `composer.json`, if you prefer to edit it by hand (Composer 2.11 also writes `"name": "readable-extract"` into the entry, which changes nothing):
+
+```json
+"repositories": [
+    {"type": "vcs", "url": "https://github.com/IndianOpinion/readable-extract", "no-api": true}
+]
+```
+
+`"no-api": true` makes Composer read the repository with git over HTTPS instead of the GitHub API, so no GitHub token is needed; the machine running Composer needs `git`. Without it, Composer reads every branch and tag through the API, which allows 60 anonymous requests an hour, so on shared machines and CI runners the install often stops with a 403, a rate-limit message or `Permission denied (publickey)`. If Composer has a GitHub token, the plain form `composer config repositories.readable-extract vcs https://github.com/IndianOpinion/readable-extract` works too. Once the package is on Packagist the `repositories` entry can be removed; while it is there, Composer still reads the repository on every update.
 
 Without Composer:
 
