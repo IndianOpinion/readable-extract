@@ -1,6 +1,6 @@
 {
     "note": "Written by tests/Fixtures/FixtureSuiteTest.php. Do not edit by hand; run the tests and commit the result.",
-    "fixtureCount": 56,
+    "fixtureCount": 60,
     "required": [
         "type:article",
         "type:liveblog",
@@ -39,6 +39,10 @@
         "date:none",
         "date:time-element",
         "date:meta",
+        "date:byline",
+        "date:byline-hindi",
+        "date:byline-updated",
+        "date:byline-ambiguous",
         "byline:agency",
         "byline:editor",
         "byline:hindi",
@@ -70,6 +74,7 @@
             "body-microdata",
             "byline-hindi",
             "charset-mismatch-hindi",
+            "date-byline-hindi",
             "date-hindi-month",
             "gallery-web-story",
             "lang-hi",
@@ -98,6 +103,9 @@
             "byline-editor",
             "canonical-home-ignored",
             "charset-windows-1252",
+            "date-byline-ambiguous",
+            "date-byline-en",
+            "date-byline-updated",
             "date-implausible",
             "date-meta-tags",
             "date-none",
@@ -156,6 +164,10 @@
             "canonical-home-ignored",
             "charset-mismatch-hindi",
             "charset-windows-1252",
+            "date-byline-ambiguous",
+            "date-byline-en",
+            "date-byline-hindi",
+            "date-byline-updated",
             "date-hindi-month",
             "date-implausible",
             "date-meta-tags",
@@ -260,6 +272,18 @@
         ],
         "charset:windows-1252": [
             "charset-windows-1252"
+        ],
+        "date:byline": [
+            "date-byline-en"
+        ],
+        "date:byline-ambiguous": [
+            "date-byline-ambiguous"
+        ],
+        "date:byline-hindi": [
+            "date-byline-hindi"
+        ],
+        "date:byline-updated": [
+            "date-byline-updated"
         ],
         "date:hindi-month": [
             "date-hindi-month"

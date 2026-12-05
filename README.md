@@ -183,7 +183,7 @@ The fetcher exists so you do not have to write a careless one. Before every requ
 
 `bin/readable-extract score` reports per-field accuracy, mean body F1 and the worst fixtures, and compares with `fixtures/baseline.json`. A drop larger than the tolerance, or a fixture that used to pass and now fails, exits 1. The baseline changes only through `baseline --write`.
 
-Today all 56 fixtures pass with mean body F1 1.0. The fixtures were written with the extractor, so this is a regression guard, not an accuracy claim about real sites.
+Today all 60 fixtures pass with mean body F1 1.0. The fixtures were written with the extractor, so this is a regression guard, not an accuracy claim about real sites.
 
 ## Security and copyright
 
@@ -196,6 +196,7 @@ Today all 56 fixtures pass with mean body F1 1.0. The fixtures were written with
 - libxml's parser predates HTML5. HTML5 elements parse and score, but its tree for some malformed markup differs from a browser's (see `docs/ARCHITECTURE.md`, decision 1).
 - Pages that render their article in JavaScript are reported as `script_rendered`, not extracted.
 - Month names are supported in English, Hindi and Marathi. Other scripts' visible dates are read only in ISO or numeric form.
+- A date in the byline line is read only when no structured or date-labelled date exists. There, a numeric date that reads both ways (03/04/2026) is left out rather than guessed; the trace says why.
 - DNS is checked before each request, but curl resolves again when it connects. A host that changes its answer in that gap is not caught (decision 7).
 - Measured on PHP 8.3 on a quiet 2-core box (load average 0.3): a 300 KB page extracts in about 33 ms and the 1.15 MB fixture in about 143 to 147 ms (median), inside the 150 ms target; about 50 ms of that is libxml parsing. On a loaded box expect two to three times that.
 
