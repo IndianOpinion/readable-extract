@@ -8,6 +8,12 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A date written in the byline line ("By Staff | 3 December 2026",
+  "सुनीता वर्मा | 10 नवंबर 2026") is now read when the page has no
+  structured date and no date-labelled element. Before, `publishedAt` was
+  null. "Published" and "Updated" labels in the byline set the published
+  and modified dates, and a numeric byline date that reads both day first
+  and month first is not guessed. Four fixtures cover it (#7).
 - README: the Composer install now adds the GitHub repository as a `vcs`
   source with `"no-api": true` before `composer require`, because the
   package is not on Packagist yet; with `no-api` no GitHub token is needed

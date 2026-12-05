@@ -104,9 +104,13 @@ final class Dates
      * Visible date text. A relative date returns relative=true, with a date
      * only when a reference time was given.
      *
+     * Numeric dates are read day first (case 49). With $strictOrder a
+     * numeric date that is valid both day first and month first, such as
+     * 03/04/2026, gives null instead: the text alone does not say which.
+     *
      * @return array{date: ?\DateTimeImmutable, assumed: bool, relative: bool}|null
      */
-    public function visible(string $raw): ?array
+    public function visible(string $raw, bool $strictOrder = false): ?array
     {
         $s = Text::lower(Text::line(Text::asciiDigits($raw)));
         if ($s === '' || strlen($s) > 300) {
@@ -135,6 +139,9 @@ final class Dates
             [$mo, $d, $y] = [self::MONTHS[$m[1]], (int) $m[2], (int) $m[3]];
         } elseif (preg_match('/(?<!\d)(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})(?!\d)/', $s, $m) === 1) {
             [$d, $mo, $y] = [(int) $m[1], (int) $m[2], (int) $m[3]];
+            if ($strictOrder && $d !== $mo && $d >= 1 && $d <= 12 && $mo >= 1 && $mo <= 12) {
+                return null;
+            }
         } elseif (preg_match('/(?<!\d)(\d{4})[\/.](\d{1,2})[\/.](\d{1,2})(?!\d)/', $s, $m) === 1) {
             [$y, $mo, $d] = [(int) $m[1], (int) $m[2], (int) $m[3]];
         } else {

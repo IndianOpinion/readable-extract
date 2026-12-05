@@ -1,0 +1,12 @@
+{
+    "url": "https://www.date-site.example/news/date-byline-ambiguous",
+    "kind": "synthetic",
+    "label": "news portal, English",
+    "pattern": "byline date that reads both day first and month first: not guessed",
+    "date": "2026-12-04",
+    "script": "Latn",
+    "layout": "article",
+    "covers": [
+        "date:byline-ambiguous"
+    ]
+}

@@ -127,7 +127,7 @@ per element, so the walk stays linear. When the rule leaves no container
 above zero, the walk runs again without it, so a page whose only text is
 an author biography is still found and refused (`biography_only`).
 
-Recorded result on the fixture suite: 56 of 56 fixtures pass, mean body F1
+Recorded result on the fixture suite: 60 of 60 fixtures pass, mean body F1
 1.0 (`fixtures/baseline.json`). The fixtures are synthetic and written
 alongside the extractor, so this is a guard against regressions, not a
 measurement of accuracy on real sites.

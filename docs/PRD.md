@@ -341,7 +341,12 @@ Every numbered item below is a case. Section 12 has one test per case.
 
 47. Published date order: JSON-LD `datePublished`,
     `article:published_time`, `<meta itemprop="datePublished">`,
-    `<time datetime>` inside the article header, then visible date text.
+    `<time datetime>` inside the article header, then visible date text
+    in date-hinted elements, then a date in the byline line the authors
+    are read from ("By Staff | 3 December 2026"). In the byline, a
+    "Published" or "Updated" label decides which date is which, and a
+    numeric date that reads both day first and month first (03/04/2026)
+    is not used, because nothing marks the order.
     Modified date uses the matching modified fields.
 48. Machine dates are parsed as ISO 8601. A value with no offset is read
     in the configured default zone (default `Asia/Kolkata`) and the
