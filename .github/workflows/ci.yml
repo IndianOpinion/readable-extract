@@ -8,6 +8,13 @@ on:
 permissions:
   contents: read
 
+# With shell: bash, GitHub runs each step with -eo pipefail, so a failing
+# command before a pipe (score | tee) fails the step. The default for a step
+# without a shell is bash -e, where the pipe's status is tee's.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   test:
     name: PHP ${{ matrix.php }}${{ matrix.intl == false && ' without intl' || '' }}
@@ -33,7 +40,7 @@ jobs:
       - run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: Lint
-        run: find src tests bin examples bootstrap.php -name '*.php' -o -name 'readable-extract' | xargs -n1 php -l > /dev/null
+        run: find src tests bin examples bootstrap.php \( -name '*.php' -o -name 'readable-extract' \) -print0 | xargs -0 -n1 php -l > /dev/null
 
       - name: PHP_CodeSniffer
         run: vendor/bin/phpcs -q
@@ -51,6 +58,6 @@ jobs:
         if: matrix.php == '8.3'
         run: git diff --exit-code docs/fixture-coverage.json
 
-      - name: Post the score on the pull request
+      - name: Add the score to the job summary
         if: matrix.php == '8.3' && github.event_name == 'pull_request'
         run: cat score.md >> "$GITHUB_STEP_SUMMARY"
